@@ -1,5 +1,7 @@
 # pinta-codex
 
+Masking is done by the Pinta manager. If you point the OTLP endpoint somewhere else without the manager, the original text is sent as-is.
+
 Guard and OTLP forwarder for Codex hook events. Blocks dangerous tool calls
 before they run, and forwards every hook event as a span.
 
