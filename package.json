@@ -1,6 +1,6 @@
 {
   "name": "@pinta-ai/pinta-codex",
-  "version": "1.12.4-rc.2",
+  "version": "1.12.4-rc.3",
   "description": "Generic OTLP forwarder for Codex hook events",
   "main": "dist/index.js",
   "exports": {
@@ -42,7 +42,6 @@
     "uninstall-hooks": "npx tsx tools/uninstall-hooks.ts",
     "mock-server": "npx tsx tools/mock-server.ts",
     "test:otlp": "npx tsx tools/test-otlp.ts",
-    "test:redact": "npx tsx tools/test-redact.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "smoke:import": "node scripts/smoke-import.mjs",
@@ -50,7 +49,7 @@
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
-    "@pinta-ai/core": "0.12.0-rc.1",
+    "@pinta-ai/core": "0.13.0-rc.1",
     "@types/node": "^22.0.0",
     "esbuild": "^0.24.0",
     "typescript": "^5.7.0",
