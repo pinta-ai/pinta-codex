@@ -221,7 +221,12 @@ describe("PostToolUse telemetry on DENY", () => {
     vi.mocked(evaluateGuard).mockResolvedValue(oldDeny);
     await handlePostToolUse(event, config);
     const withheld = attributes(askedAbout());
-    expect(masked).toEqual(withheld);
+    // pinta.hook.* is this process's own cost at attach time: same keys, values move on.
+    const stable = (attrs: Record<string, unknown>) => Object.fromEntries(
+      Object.entries(attrs).map(([k, v]) => [k, k.startsWith("pinta.hook.") ? "measured" : v]),
+    );
+    expect(Object.keys(masked).filter(k => k.startsWith("pinta.hook."))).toHaveLength(3);
+    expect(stable(masked)).toEqual(stable(withheld));
   });
 
   it("does not reflect the rule id into model-facing output", async () => {
